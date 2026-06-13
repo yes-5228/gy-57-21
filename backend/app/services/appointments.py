@@ -103,4 +103,13 @@ def cancel_appointment(appointment_id: int, reason: str) -> AppointmentRead:
     appointment.cancelled_at = datetime.now()
     appointment.cancel_reason = reason
     appointments[appointment.id] = appointment
+
+    from app.services.waitlist import process_waitlist_for_slot
+
+    process_waitlist_for_slot(
+        coach_id=appointment.coach_id,
+        start_time=appointment.start_time,
+        end_time=appointment.end_time,
+    )
+
     return appointment_to_read(appointment)

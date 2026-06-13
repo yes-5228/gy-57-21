@@ -9,6 +9,14 @@ class AppointmentStatus(str, Enum):
     completed = "completed"
 
 
+class WaitlistStatus(str, Enum):
+    waiting = "waiting"
+    notified = "notified"
+    confirmed = "confirmed"
+    cancelled = "cancelled"
+    expired = "expired"
+
+
 class Student(BaseModel):
     id: int
     name: str
@@ -41,3 +49,17 @@ class CancelRule(BaseModel):
     min_hours_before_start: int = 2
     max_active_bookings_per_student: int = 3
     allow_cancel_completed: bool = False
+
+
+class WaitlistEntry(BaseModel):
+    id: int
+    student_id: int
+    coach_id: int
+    start_time: datetime
+    end_time: datetime
+    status: WaitlistStatus = WaitlistStatus.waiting
+    created_at: datetime
+    notified_at: datetime | None = None
+    confirmed_at: datetime | None = None
+    cancelled_at: datetime | None = None
+    position: int = 0
